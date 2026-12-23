@@ -399,14 +399,6 @@ h1 span {
   font: 11px/1.5 monospace;
 }
 
-.api-response-meta small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.45;
-}
-
 .api-message {
   margin: 0 0 10px;
   color: var(--muted);

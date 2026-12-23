@@ -166,7 +166,6 @@
     $("#api-response-body").textContent = "";
     $("#api-response-headers").replaceChildren();
     $("#api-response-status").textContent = "—";
-    $("#api-response-status-help").textContent = "";
     $("#api-response-time").textContent = "—";
     $("#api-response-type").textContent = "—";
     $("#api-response-size").textContent = "—";
@@ -217,8 +216,7 @@
   function renderApiMetadata(response, duration=null, responseSize=null) {
     $("#api-empty").hidden = true;
     $("#api-response-meta").hidden = false;
-    $("#api-response-status").textContent = `${response.status}${response.statusText ? ` ${response.statusText}` : ""}`;
-    $("#api-response-status-help").textContent = httpStatusExplanation(response.status);
+    $("#api-response-status").textContent = `${response.status} (${httpStatusExplanation(response.status)})`;
     $("#api-response-time").textContent = duration === null ? "Receiving body…" : `${duration} ms`;
     $("#api-response-type").textContent = response.headers.get("content-type") || "Not provided";
     $("#api-response-size").textContent = responseSize === null ? "Measuring…" : `${formatBytes(responseSize)} (${responseSize.toLocaleString()} bytes)`;
