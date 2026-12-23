@@ -166,6 +166,7 @@
     $("#api-response-body").textContent = "";
     $("#api-response-headers").replaceChildren();
     $("#api-response-status").textContent = "—";
+    $("#api-response-status-help").textContent = "";
     $("#api-response-time").textContent = "—";
     $("#api-response-type").textContent = "—";
     $("#api-response-size").textContent = "—";
@@ -217,6 +218,7 @@
     $("#api-empty").hidden = true;
     $("#api-response-meta").hidden = false;
     $("#api-response-status").textContent = `${response.status}${response.statusText ? ` ${response.statusText}` : ""}`;
+    $("#api-response-status-help").textContent = httpStatusExplanation(response.status);
     $("#api-response-time").textContent = duration === null ? "Receiving body…" : `${duration} ms`;
     $("#api-response-type").textContent = response.headers.get("content-type") || "Not provided";
     $("#api-response-size").textContent = responseSize === null ? "Measuring…" : `${formatBytes(responseSize)} (${responseSize.toLocaleString()} bytes)`;
@@ -280,18 +282,41 @@
     chunks.forEach(chunk => { bytes.set(chunk, offset); offset += chunk.byteLength; });
     return { text: new TextDecoder().decode(bytes), size };
   }
+  function httpStatusExplanation(status) {
+    const descriptions = {
+      200: "Success. The request completed.",
+      201: "Created. The request created a resource.",
+      202: "Accepted. The request was accepted for processing.",
+      204: "No content. The request succeeded without a response body.",
+      301: "Moved permanently. The resource has a new URL.",
+      302: "Found. The resource is temporarily at another URL.",
+      304: "Not modified. A cached copy can be used.",
+      400: "Bad request. The server could not process the request as sent.",
+      401: "Unauthorized. Authentication is required or was rejected.",
+      403: "Forbidden. The server understood the request but refused access.",
+      404: "Not found. The requested resource does not exist at this URL.",
+      405: "Method not allowed. This endpoint does not support this request method.",
+      409: "Conflict. The request conflicts with the resource's current state.",
+      415: "Unsupported media type. The server does not accept this request format.",
+      422: "Unprocessable content. The request format is valid but its data was rejected.",
+      429: "Too many requests. The server is rate limiting requests; try again later.",
+      500: "Internal server error. The server encountered an unexpected problem.",
+      502: "Bad gateway. A server acting as a gateway received an invalid response.",
+      503: "Service unavailable. The server is temporarily unable to handle the request.",
+      504: "Gateway timeout. A server acting as a gateway did not get a timely response."
+    };
+    if (descriptions[status]) return descriptions[status];
+    if (status >= 100 && status < 200) return "Informational. The request is still in progress.";
+    if (status >= 200 && status < 300) return "Success. The request completed successfully.";
+    if (status >= 300 && status < 400) return "Redirection. More action may be needed to complete the request.";
+    if (status >= 400 && status < 500) return "Client error. The request could not be completed as sent.";
+    if (status >= 500 && status < 600) return "Server error. The server could not complete the request.";
+    return "Unrecognized HTTP status code.";
+  }
   function httpErrorMessage(response) {
     if (response.ok) return "";
-    const descriptions = {
-      400: "The server rejected the request.",
-      401: "Authentication is required or was rejected.",
-      403: "The server refused access to this resource.",
-      404: "The requested resource was not found.",
-      429: "The server is rate limiting requests; try again later.",
-      500: "The server encountered an internal error."
-    };
     const status = `${response.status}${response.statusText ? ` ${response.statusText}` : ""}`;
-    return `HTTP ${status}. ${descriptions[response.status] || "The server returned an unsuccessful status."}`;
+    return `HTTP ${status}. ${httpStatusExplanation(response.status)}`;
   }
   async function sendApiRequest(event) {
     event.preventDefault();
