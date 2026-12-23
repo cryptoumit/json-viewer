@@ -9,7 +9,7 @@ Download the project as a ZIP from [GitHub](https://github.com/cryptoumit/json-v
 
 ## Development checks
 
-The CI workflow checks JavaScript syntax, validates the HTML, and runs browser smoke tests. To run the checks locally, install the development tools and Chromium, then run:
+Use Node.js 26.15.1 or later for development. The CI workflow checks JavaScript syntax, validates the HTML, and runs browser smoke tests. To run the checks locally, install the development tools and Chromium, then run:
 
 ```sh
 npm install

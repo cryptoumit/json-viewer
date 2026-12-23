@@ -1,6 +1,9 @@
 {
   "name": "json-api-viewer",
   "private": true,
+  "engines": {
+    "node": ">=26.15.1"
+  },
   "scripts": {
     "lint": "eslint js tests playwright.config.js",
     "check:js": "node --check js/app.js",
